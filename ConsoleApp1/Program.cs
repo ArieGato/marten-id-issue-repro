@@ -20,7 +20,11 @@ var host = Host.CreateDefaultBuilder(args)
 
                 options.AutoCreateSchemaObjects = AutoCreate.All;
 
-                options.Schema.For<Item>().Duplicate(a => a.Timestamp);
+                options.Schema.For<Item>()
+                    // Commenting the next line out makes the exception go away
+                    .Duplicate(a => a.Timestamp)
+                    ;
+
                 options.Schema.For<ItemDetails>().Duplicate(a => a.Timestamp).Duplicate(a => a.ItemId);
             }).UseLightweightSessions();
 
