@@ -1,0 +1,18 @@
+services:
+
+  consoleapp1:
+    environment:
+      - ConnectionStrings__AccountingConnection=Host=postgres;Database=itemsdb;Username=postgres;Password=password123;Include Error Detail=True
+    image: ${DOCKER_REGISTRY-}consoleapp1
+    build:
+      context: .
+      dockerfile: ConsoleApp1/Dockerfile
+
+  postgres:
+    image: postgres:18
+    ports:
+      - "15432:5432"
+    environment:
+      - POSTGRES_DB=itemsdb
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password123
