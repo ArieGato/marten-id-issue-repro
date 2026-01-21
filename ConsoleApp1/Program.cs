@@ -13,21 +13,17 @@ var host = Host.CreateDefaultBuilder(args)
         services
             .AddMarten(options =>
             {
-                var connectionString = context.Configuration.GetConnectionString("AccountingConnection")
+                var connectionString = context.Configuration.GetConnectionString("PostgresConnection")
                                        ?? throw new InvalidOperationException(
-                                           "Missing connection string for AccountingConnection");
+                                           "Missing connection string for PostgresConnection");
                 options.Connection(connectionString);
 
                 options.AutoCreateSchemaObjects = AutoCreate.All;
 
-                options.Policies.AllDocumentsAreMultiTenanted();
-
                 options.Schema.For<Item>().Duplicate(a => a.Timestamp);
                 options.Schema.For<ItemDetails>().Duplicate(a => a.Timestamp).Duplicate(a => a.ItemId);
-            })
-            .BuildSessionsWith<TenantSessionFactory>(ServiceLifetime.Scoped);
+            }).UseLightweightSessions();
 
-        services.AddScoped<ITenantProvider, FakeTenantProvider>();
         services.AddTransient<IItemsQuery, ItemsQuery>();
     })
     .Build();

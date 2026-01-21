@@ -2,7 +2,7 @@ services:
 
   consoleapp1:
     environment:
-      - ConnectionStrings__AccountingConnection=Host=postgres;Database=itemsdb;Username=postgres;Password=password123;Include Error Detail=True
+      - ConnectionStrings__PostgresConnection=Host=postgres;Database=itemsdb;Username=postgres;Password=password123;Include Error Detail=True
     image: ${DOCKER_REGISTRY-}consoleapp1
     build:
       context: .
